@@ -1,0 +1,21 @@
+#include "mainwindow.h"
+
+#include <QtWidgets/QApplication>
+
+#include "Core/utility/appinfo.h"
+#include "Core/log/logctl.h"
+#include "Business/sort_simple/dbasist.h"
+
+
+int main(int argc, char *argv[])
+{
+    QApplication a(argc, argv);
+    (void)AppInfo::instance();
+    (void)LogCTL::instance();//初始化日志系统
+
+
+    MainWindow w;
+    w.setWindowTitle("信息模拟器");
+    w.show();
+    return a.exec();
+}
