@@ -20,9 +20,6 @@ public:
 
 private slots:
 
-    void on_udp_test_triggered();
-
-    void on_chsall_triggered();
 
 private:
     Ui::MainWindow *ui;

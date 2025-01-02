@@ -10,12 +10,12 @@
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    (void)AppInfo::instance();
+    (void)AppInfo::instance();//初始化文件夹路径
     (void)LogCTL::instance();//初始化日志系统
 
 
     MainWindow w;
-    w.setWindowTitle("信息模拟器");
+    w.setWindowTitle("probase");
     w.show();
     return a.exec();
 }
