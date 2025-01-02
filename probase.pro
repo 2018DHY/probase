@@ -1,4 +1,4 @@
-QT       += core gui network sql
+QT       += core gui network sql printsupport
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -24,6 +24,7 @@ SOURCES += \
     UI/widget/hexedit/chunks.cpp \
     UI/widget/hexedit/commands.cpp \
     UI/widget/hexedit/qhexedit.cpp \
+    UI/widget/qcustomplot.cpp \
     main.cpp \
     mainwindow.cpp
 
@@ -43,6 +44,7 @@ HEADERS += \
     UI/widget/hexedit/chunks.h \
     UI/widget/hexedit/commands.h \
     UI/widget/hexedit/qhexedit.h \
+    UI/widget/qcustomplot.h \
     mainwindow.h
 
 FORMS += \
