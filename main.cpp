@@ -14,6 +14,7 @@ int main(int argc, char *argv[])
     (void)LogCTL::instance();//初始化日志系统
 
 
+
     MainWindow w;
     w.setWindowTitle("probase");
     w.show();

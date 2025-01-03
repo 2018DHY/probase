@@ -108,4 +108,5 @@ HEADERS +=\
 DISTFILES += \
     include/spdlog/fmt/bundled/fmt.license.rst
 
-win32:LIBS +=-L$$PWD/libs -lspdlog
+
+
