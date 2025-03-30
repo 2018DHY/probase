@@ -4,8 +4,7 @@
 
 #include "Core/utility/appinfo.h"
 #include "Core/log/logctl.h"
-#include "Business/sort_simple/dbasist.h"
-
+#include <iostream>
 
 int main(int argc, char *argv[])
 {
@@ -14,7 +13,7 @@ int main(int argc, char *argv[])
     (void)LogCTL::instance();//初始化日志系统
 
 
-
+    std::cout<<"hello"<<std::endl;
     MainWindow w;
     w.setWindowTitle("probase");
     w.show();

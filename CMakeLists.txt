@@ -27,4 +27,8 @@ include_directories(${PROJECT_SOURCE_DIR})
 add_subdirectory(ThirdPart/pq_spdlog)
 add_subdirectory(ThirdPart/codec)
 
-target_link_libraries(probase_cmake_test PRIVATE pq_codec pq_spdlog Qt5::Core Qt5::Widgets Qt5::Gui Qt5::Network Qt5::PrintSupport Qt5::Sql )
+if(MINGW)
+    target_compile_options(probase_cmake_test PRIVATE "-Wa,-mbig-obj")
+endif()
+
+target_link_libraries(probase_cmake_test PRIVATE pq_codec pq_spdlog Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Sql )
