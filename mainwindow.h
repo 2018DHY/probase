@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QtWidgets/QMainWindow>
+#include <Core/utility/sshcmd.h>
 
 
 QT_BEGIN_NAMESPACE
@@ -23,5 +24,6 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    SshCmd _ssh;
 };
 #endif // MAINWINDOW_H

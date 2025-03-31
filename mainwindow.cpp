@@ -7,7 +7,8 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
+    _ssh._running=true;
+    _ssh.start();
 }
 
 MainWindow::~MainWindow()

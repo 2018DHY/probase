@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.29.3)#与qtcreator14.0中使用的版本保持一致
 project(probase_cmake_test CXX)
 
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+# set(CMAKE_VERBOSE_MAKEFILE ON)
+
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -9,6 +12,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Widgets Gui Network PrintSupport Sql)
+set(LibSSH2_ROOT "${CMAKE_SOURCE_DIR}/ThirdPart/libssh2/")
+find_package(LibSSH2 REQUIRED)
+
 
 add_executable(${CMAKE_PROJECT_NAME} main.cpp
     Business/sort_simple/controlmanage.cpp Business/sort_simple/controlmanage.h Business/sort_simple/dbasist.cpp
@@ -21,7 +27,10 @@ add_executable(${CMAKE_PROJECT_NAME} main.cpp
     UI/widget/hexedit/qhexedit.cpp UI/widget/hexedit/qhexedit.h
     UI/combination/dialog/hexeditdialog.cpp UI/combination/dialog/hexeditdialog.h UI/combination/dialog/hexeditdialog.ui
     mainwindow.cpp mainwindow.h mainwindow.ui
-    Core/db/dbctl.cpp Core/db/dbctl.h)
+    Core/db/dbctl.cpp Core/db/dbctl.h
+    Core/utility/sshcmd.cpp Core/utility/sshcmd.h
+
+    Core/utility/libssh2_setup.h)
 include_directories(${PROJECT_SOURCE_DIR})
 
 add_subdirectory(ThirdPart/pq_spdlog)
@@ -31,4 +40,8 @@ if(MINGW)
     target_compile_options(probase_cmake_test PRIVATE "-Wa,-mbig-obj")
 endif()
 
-target_link_libraries(probase_cmake_test PRIVATE pq_codec pq_spdlog Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Sql )
+target_link_libraries(probase_cmake_test PRIVATE pq_codec pq_spdlog
+    Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Network
+    Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Sql
+    LibSSH2::LibSSH2)

@@ -5,6 +5,7 @@
 #include "Core/utility/appinfo.h"
 #include "Core/log/logctl.h"
 #include <iostream>
+#include <libssh2.h>
 
 int main(int argc, char *argv[])
 {
