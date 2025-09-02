@@ -5,13 +5,15 @@
 #   LibSSH2_LIBRARY     - libssh2 库文件路径
 #   LibSSH2::LibSSH2    - 导入目标 (Modern CMake 推荐)
 
+include(D_debug)
+
 # 设置搜索路径（优先级：用户指定 > 环境变量 > 默认路径）
 set(_LibSSH2_ROOT_HINTS
     "${LibSSH2_ROOT}"
     "$ENV{LibSSH2_ROOT}"
     "${CMAKE_SOURCE_DIR}/ThirdPart/libssh2"  # 你的实际路径
 )
-message("${_LibSSH2_ROOT_HINTS}")
+log_debug("${_LibSSH2_ROOT_HINTS}" ${CMAKE_CURRENT_LIST_LINE})
 # 查找头文件
 find_path(LibSSH2_INCLUDE_DIR
     NAMES libssh2.h
@@ -19,7 +21,7 @@ find_path(LibSSH2_INCLUDE_DIR
     PATH_SUFFIXES include
     NO_DEFAULT_PATH
 )
-message("LibSSH2_INCLUDE_DIR::${LibSSH2_INCLUDE_DIR}")
+log_debug("LibSSH2_INCLUDE_DIR::${LibSSH2_INCLUDE_DIR}" ${CMAKE_CURRENT_LIST_LINE})
 # message("${LibSSH2_INCLUDE_DIR}")
 # 查找库文件（静态库或动态库）
 find_library(LibSSH2_LIBRARY
@@ -27,7 +29,7 @@ find_library(LibSSH2_LIBRARY
     HINTS ${_LibSSH2_ROOT_HINTS}
     PATH_SUFFIXES lib lib64
 )
-message("LibSSH2_LIBRARY::${LibSSH2_LIBRARY}")
+log_debug("LibSSH2_LIBRARY::${LibSSH2_LIBRARY}" ${CMAKE_CURRENT_LIST_LINE})
 # 处理 Windows 的 DLL（可选）
 if(WIN32 AND LibSSH2_LIBRARY)
     get_filename_component(_LibSSH2_DLL_DIR "${LibSSH2_LIBRARY}" DIRECTORY)

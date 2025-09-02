@@ -1,0 +1,28 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type":"shell",
+			"label": "构建并运行",
+			"dependsOn":["CMake:build","shell_load_env"],
+			"dependsOrder": "sequence"
+		},
+		{
+			"type": "cmake",
+			"label": "CMake:build",
+			"command": "build",
+			"group": "build"
+		},
+		{
+			"type": "shell",
+			"label": "shell_load_env",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"${workspaceFolder}/build/set_and_excute.bat"
+			],
+			"group": "build",
+			"problemMatcher": []
+		}
+	]
+}
