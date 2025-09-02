@@ -6,3 +6,4 @@ build-*
 *.kate-swp
 /build
 /.vscode
+*.bat

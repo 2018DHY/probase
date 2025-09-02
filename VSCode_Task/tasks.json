@@ -19,7 +19,7 @@
 			"command": "cmd",
 			"args": [
 				"/c",
-				"${workspaceFolder}/build/set_and_excute.bat"
+				"${workspaceFolder}\\set_and_excute.bat"
 			],
 			"group": "build",
 			"problemMatcher": []

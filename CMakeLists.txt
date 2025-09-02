@@ -43,8 +43,8 @@ add_subdirectory(ThirdPart/codec)
 if(MINGW)
     target_compile_options(probase_cmake_test PRIVATE "-Wa,-mbig-obj")
     log_debug("CMAKE_LIBRARY_PATH:${CMAKE_LIBRARY_PATH}" ${CMAKE_CURRENT_LIST_LINE})
-    get_filename_component(TP_DIR ${CMAKE_MAKE_PROGRAM} DIRECTORY)
-    log_debug("CMAKE_MAKE_PROGRAM is:${CMAKE_MAKE_PROGRAM}" ${CMAKE_CURRENT_LIST_LINE})
+    get_filename_component(TP_DIR ${CMAKE_CXX_COMPILER} DIRECTORY)
+    log_debug("CMAKE_CXX_COMPILER is:${CMAKE_CXX_COMPILER}" ${CMAKE_CURRENT_LIST_LINE})
     LIST(APPEND DLL_DIRECTORY ${TP_DIR})
 endif()
 
@@ -89,13 +89,12 @@ LIST(APPEND DLL_DIRECTORY ${TP_DIRECTORY})
 log_debug("DLL_DIRECTORY>>${DLL_DIRECTORY}" ${CMAKE_CURRENT_LIST_LINE})
 
 
-file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/set_and_excute.bat"
+file(GENERATE OUTPUT "${CMAKE_SOURCE_DIR}/set_and_excute.bat"
     CONTENT 
     "
     echo off
-    echo %PATH%
     set PATH=${DLL_DIRECTORY};%PATH%
-    cd ${CMAKE_BINARY_DIR} 
-    ${CMAKE_PROJECT_NAME}.exe
+    echo %PATH%
+    cd ${CMAKE_BINARY_DIR} && ${CMAKE_PROJECT_NAME}.exe
     "
 )
