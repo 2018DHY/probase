@@ -1,0 +1,7 @@
+想法:
+1.利用cmake的属性规则自动收集执行目标的依赖的dll,便于将程序所需dll提前注册到环境变量中,这样就不需要拷贝所有的dll到exe所在目录了
+
+当前get_property(all_targets DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY BUILDSYSTEM_TARGETS) BUILDSYSTEM_TARGETS属性只能寻找当前cmakelists文件
+中的目标
+
+需要编写递归寻找target的依赖的函数
