@@ -38,10 +38,27 @@ add_subdirectory(ThirdPart/codec)
 
 if(MINGW)
     target_compile_options(probase_cmake_test PRIVATE "-Wa,-mbig-obj")
+    message("CMAKE_LIBRARY_PATH:${CMAKE_LIBRARY_PATH}")
 endif()
+
+add_library(testlib)
+target_link_libraries(testlib INTERFACE LibSSH2::LibSSH2)
 
 target_link_libraries(probase_cmake_test PRIVATE pq_codec pq_spdlog
     Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Network
     Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Sql
-    LibSSH2::LibSSH2)
+    testlib)
+
+get_target_property(libinfo probase_cmake_test "INCLUDE_DIRECTORIES")#COMPILE_OPTIONS
+message("libinfo>>${libinfo}")
+
+get_directory_property(link_dir probase_cmake_test "LINK_DIRECTORIES")
+message("link_dir>>${link_dir}")
+
+get_target_property(link_lib probase_cmake_test "LINK_LIBRARIES")
+message("link_lib>>${link_lib}")
+
+get_target_property(_dll_path LibSSH2::LibSSH2 "IMPORTED_LOCATION")
+message("_dll_path>>${_dll_path}")
+
